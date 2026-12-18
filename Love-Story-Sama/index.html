@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0f24">
+  <title>حكايتنا ❤️ سما</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- 1. المقدمة -->
+  <section id="intro" class="screen">
+    <div class="screen-inner">
+      <div class="moon" aria-hidden="true"></div>
+      <h2 class="intro-text">أنا عملتلك حاجة بسيطة كده عن حكايتنا، ياريت تعجبك ❣️</h2>
+      <button id="introBtn" class="btn" type="button">ابدأي الحكاية</button>
+      <p class="made-with">F ♡ S</p>
+    </div>
+  </section>
+
+  <!-- 2. القفل -->
+  <section id="lock" class="screen" hidden>
+    <div class="screen-inner">
+      <div class="lock-heart" aria-hidden="true">♥</div>
+      <p class="lock-note">دي حاجة معمولة مخصوص عشان بنوتي ❤️</p>
+      <h1 class="lock-title">SamaSemo</h1>
+      <p class="lock-sub">بس الأول لازم… تعرفي كلمة السر؟</p>
+      <form id="passwordForm" autocomplete="off">
+        <label class="sr-only" for="password">كلمة السر</label>
+        <input id="password" type="text" inputmode="text" dir="ltr" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="اكتبي كلمة السر هنا" aria-describedby="error hint">
+        <button class="btn" type="submit">افتحي الحكاية</button>
+      </form>
+      <p id="error" class="error" role="alert"></p>
+      <p id="hint" class="hint">تلميح: أحلى كلمة في الدنيا بالإنجليزي وأربع حروف 🤍</p>
+    </div>
+  </section>
+
+  <!-- 3. الموقع -->
+  <main id="main" hidden>
+
+    <header class="hero">
+      <div class="moon moon-big" aria-hidden="true"></div>
+      <h1 class="hero-name">سما</h1>
+      <p class="hero-kicker">الحكاية بدأت من هنا</p>
+      <p class="hero-text">من يوم 4 نوفمبر 2026 وأنا عايش أجمل أيام حياتي معاكي يا حياتي ❤️</p>
+      <p class="hero-sign" aria-label="فارس وسما">F ❣️ S</p>
+    </header>
+
+    <section class="block counter-block" aria-labelledby="counterTitle">
+      <h2 id="counterTitle">عدّى قد إيه من أول كلامنا ؟</h2>
+      <p class="muted">كل ثانية بتعدي علينا مع بعض مهمة بالنسبالي وبتفكرني بالوقت اللي إحنا عديناه سوا ❤️</p>
+
+      <div class="counter" id="counter" role="timer" aria-live="off">
+        <div class="unit"><b id="days">0</b><span>يوم</span></div>
+        <div class="unit"><b id="hours">00</b><span>ساعة</span></div>
+        <div class="unit"><b id="minutes">00</b><span>دقيقة</span></div>
+        <div class="unit"><b id="seconds">00</b><span>ثانية</span></div>
+      </div>
+
+      <figure class="constellation">
+        <svg id="constellation" viewBox="0 0 600 230" role="img" aria-label="نجمة لكل يوم من أول كلامنا"></svg>
+        <figcaption id="counterNote" class="counter-note"></figcaption>
+      </figure>
+    </section>
+
+    <section class="block gallery-block" aria-labelledby="galleryTitle">
+      <h2 id="galleryTitle">يمكن مش معايا صور كتير، بس أنا مش محتاج لأن صورتك محفوظة في عقلي وفي قلبي 💕</h2>
+      <p class="muted">لكن كل صورة من دول ليها قصة حلوة وذكريات مميزة</p>
+      <div class="photos">
+        <figure><button type="button" class="photo" data-full="images/photo1.jpg" aria-label="كبّري الصورة الأولى"><img src="images/photo1.jpg" alt="صورة سما الأولى" loading="lazy"></button></figure>
+        <figure><button type="button" class="photo" data-full="images/photo2.jpg" aria-label="كبّري الصورة الثانية"><img src="images/photo2.jpg" alt="صورة سما الثانية" loading="lazy"></button></figure>
+        <figure><button type="button" class="photo" data-full="images/photo3.jpg" aria-label="كبّري الصورة الثالثة"><img src="images/photo3.jpg" alt="صورة سما الثالثة" loading="lazy"></button></figure>
+        <figure><button type="button" class="photo" data-full="images/photo4.jpg" aria-label="كبّري الصورة الرابعة"><img src="images/photo4.jpg" alt="صورة سما الرابعة" loading="lazy"></button></figure>
+      </div>
+    </section>
+
+    <section class="block together-block" aria-labelledby="togetherTitle">
+      <h2 id="togetherTitle">وده إحنا سوا 🤍</h2>
+      <p class="muted">لحظات صغيرة بس بالنسبالي هي الدنيا كلها</p>
+      <figure class="together-photo">
+        <button type="button" class="photo" data-full="images/together.jpg" aria-label="كبّري صورتنا سوا"><img src="images/together.jpg" alt="إيدينا في بعض" loading="lazy"></button>
+      </figure>
+      <div class="video-frame">
+        <video id="togetherVideo" controls playsinline preload="metadata" poster="video/poster.jpg" aria-label="فيديو ليكم سوا">
+          <source src="video/together.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="block letter-block" aria-labelledby="letterTitle">
+      <article class="paper">
+        <h2 id="letterTitle">الكلام ده هيلخصلك الحكاية ويعرفك غلاوتك عندي، وقد إيه أنا بحبك 💘</h2>
+        <p>يمكن الكلام ساعات مش بيعرف يوصف اللي الواحد حاسس بيه، بس أنا عايز أقولك إنك من ساعة ما دخلتي حياتي، ومن أول ما عرفتك أصلاً، وحياتي بقت أحسن بكتير، وحسيت إني لقيت العوض واللي هتكمل معايا عمري كله. وعشان كده بحاول أحسسك دايماً بالأمان.</p>
+        <p>وإني دايماً معاكي وفي ضهرك، وعمري ما هبعد عنك في يوم من الأيام، ودايماً هفضل أحبك نفس الحب اللي حبيتهولك في أول يوم، وعمري ما أمل ولا أزهق منك مهما حصل، عشان إنتي بجد متعرفيش إنتي بالنسبالي إيه حرفياً. أنا بعتبرك بنتي قبل ما تكوني حبيبتي ومراتي.</p>
+        <p>عشان كده مش عايزك تفكري في أي حاجة خالص غير إننا مع بعض. واللي يأكدلك كده إننا عدينا بحاجات صعبة مع بعض، ومع ذلك كملنا ومفيش حاجة وقفتنا، وطول ما إحنا كده على طول، فإن شاء الله هنفضل مع بعض العمر كله، وده حاجة أنا بتمناها من ربنا.</p>
+        <p>عشان بجد من قلبي نفسي أكمل معاكي عمري كله، لأني شوفت فيكي اللي ماشوفتوش في أي واحدة تانية. وآخر حاجة هقولهالك هنا إني بحبك أوي، وعمري ما أقدر أستغنى عنك، وإني بغير وبخاف عليكي أكتر من أي حاجة.</p>
+        <p>عشان كده لو كنت بقولك على حاجات تعمليها وحاجات لأ، فده كان عشان مصلحتك وعشان بحميكي. ومش عايز حد يقول عليكي كلمة ولا يبصلك بصة مش حلوة، عشان إنتي ليا أنا وبس، ومحدش هيقدر ياخدك مني يا حبيبتي طول ما أنا موجود.</p>
+        <p class="paper-sign">بحبك ❣️</p>
+      </article>
+    </section>
+
+    <section class="block surprise-block">
+      <button id="surpriseBtn" class="btn btn-soft" type="button" aria-expanded="false" aria-controls="surprise">افتحي رسالة صغيرة تانية 🎁</button>
+      <div id="surprise" class="reveal" aria-hidden="true">
+        <div class="reveal-inner">
+          <p>معلش بقى، أنا عارف إن الكلام اللي فوق كتير، بس بجد هو لخص معظم الكلام اللي أنا عايز أقوله ليكي عشان أطمنك، وعشان تعرفي إني عمري كله معاكي، وإني هحارب الدنيا كلها عشانك، وعشان تبقي معايا لحد ما ربنا يجمعنا في بيت واحد. وحرفياً ده كل اللي بتمناه واللي هفضل أتمناه لحد ما ده يحصل 💘❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block reasons-block" aria-labelledby="reasonsTitle">
+      <h2 id="reasonsTitle">من أكتر الحاجات اللي بحبها فيكي 🫶</h2>
+      <p class="muted">اختاري حاجة وشوفي الرسالة اللي هتظهرلك ❤️</p>
+      <div class="chips" id="reasonGrid">
+        <button class="chip" type="button" data-reason="laugh">ضحكتك 😄</button>
+        <button class="chip" type="button" data-reason="voice">صوتك 🎶</button>
+        <button class="chip" type="button" data-reason="look">شكلك 🌷</button>
+        <button class="chip" type="button" data-reason="hair">شعرك ✨</button>
+        <button class="chip" type="button" data-reason="height">طولك 🤍</button>
+        <button class="chip" type="button" data-reason="kindness">حنّيتك 🥹</button>
+        <button class="chip" type="button" data-reason="gentle">رقتك 🌸</button>
+        <button class="chip" type="button" data-reason="hands">إيدك 🤲</button>
+        <button class="chip" type="button" data-reason="eyes">عيونك 👀</button>
+        <button class="chip" type="button" data-reason="shy">كسوفك 🙈</button>
+        <button class="chip" type="button" data-reason="features">ملامحك 💗</button>
+        <button class="chip" type="button" data-reason="talk">طريقتك في الكلام 💬</button>
+      </div>
+      <blockquote id="reasonMessage" class="quote" aria-live="polite" hidden></blockquote>
+    </section>
+
+    <section class="block music-block" aria-labelledby="musicTitle">
+      <h2 id="musicTitle">من أكتر الأغاني اللي بحبها واللي على طول بتفكرني بيكي ✨🎵</h2>
+      <p class="muted">اختاري الأغنية اللي تعجبك ❤️</p>
+
+      <div id="musicPlayer" class="player">
+        <div class="player-top">
+          <div class="vinyl" aria-hidden="true"><span>♥</span></div>
+          <div class="player-meta">
+            <small>بتسمعي دلوقتي</small>
+            <strong id="playingTitle">اختاري أغنية</strong>
+            <span id="playingArtist">من القايمة اللي تحت</span>
+          </div>
+        </div>
+        <div class="seek" dir="ltr">
+          <span id="currentTime">0:00</span>
+          <input id="seekBar" type="range" min="0" max="1000" value="0" step="1" aria-label="مكان الأغنية">
+          <span id="duration">0:00</span>
+        </div>
+        <div class="controls" dir="ltr">
+          <button id="prevBtn" class="ctl" type="button" aria-label="الأغنية اللي قبلها">⏮</button>
+          <button id="playPause" class="ctl ctl-main" type="button" aria-label="تشغيل">▶</button>
+          <button id="nextBtn" class="ctl" type="button" aria-label="الأغنية اللي بعدها">⏭</button>
+        </div>
+        <p id="audioNotice" class="notice" role="status" hidden>الأغنية مش بتشتغل. جربي تدوسي عليها تاني.</p>
+        <audio id="audioPlayer" preload="metadata"></audio>
+      </div>
+
+      <ol id="songList" class="songs"></ol>
+    </section>
+
+    <section class="block countdown-block" aria-labelledby="cdTitle">
+      <h2 id="cdTitle">باقي كام على اليوم اللي هاجي فيه أتقدملك وأطلب إيدك من باباكي ؟ 💍</h2>
+      <p class="muted">يوم 7 / 7 / 2027 بإذن الله</p>
+      <p class="promise">اليوم ده مش مجرد تاريخ في التقويم يا سما، ده اليوم اللي هقف فيه قدام باباكي وأقوله إني جاي أطلب أغلى وأحلى حاجة عنده وإني هصونها وأشيلها جوه عيني طول عمري، وكل يوم بيعدي من دلوقتي بيقرّبني منك أكتر، ومن اللحظة اللي هقولك فيها أخيراً بقينا لبعض.</p>
+
+      <div class="counter" role="timer" aria-live="off">
+        <div class="unit"><b id="cdDays">0</b><span>يوم</span></div>
+        <div class="unit"><b id="cdHours">00</b><span>ساعة</span></div>
+        <div class="unit"><b id="cdMinutes">00</b><span>دقيقة</span></div>
+        <div class="unit"><b id="cdSeconds">00</b><span>ثانية</span></div>
+      </div>
+
+      <div class="journey">
+        <div class="journey-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="journeyBar" aria-label="الطريق من أول كلامنا لحد يوم التقدّم">
+          <span id="journeyFill" class="journey-fill"></span>
+          <i id="journeyHeart" class="journey-heart" aria-hidden="true">♥</i>
+        </div>
+        <div class="journey-ends"><span>4 نوفمبر 2026</span><span>7 يوليو 2027</span></div>
+        <p id="journeyNote" class="counter-note"></p>
+      </div>
+    </section>
+
+    <section class="block final-block">
+      <button id="finalBtn" class="btn btn-soft" type="button" aria-expanded="false" aria-controls="finalReveal">لسه في حاجة أخيرة… 💝</button>
+      <div id="finalReveal" class="reveal" aria-hidden="true">
+        <div class="reveal-inner final-inner">
+          <h2>وآخر الكلام…</h2>
+          <p>أحب أقولك إني بحبك أوي أوي أوي وإني مستعد أضحي بأي حاجة علشانك وعشان تبقي مرتاحة ومبسوطة دايماً ومتقلقيش من ناحيتي خالص لأنه مستحيل أبعد عنك أو أزعلك مهما كان اللي حصل</p>
+          <p>ومهما الأيام عدّت هفضل فاكر إن أحلى حاجة حصلتلي هي اليوم اللي بدأنا نتكلم فيه</p>
+          <p>وأنا بوعدك إنك عمرك ما هتمشي فيها لوحدك</p>
+          <p>وفي أي يوم تحسي فيه إن الدنيا تقيلة عليكي شوية ارجعي للصفحة دي وافتكري قد إيه أنا بحبك، وأنا عارف إني مهما اتكلمت مش هعرف أوصف حبي ليكي</p>
+          <p>وإن شاء الله نكمل حياتنا كلها مع بعض يا حبيبتي</p>
+          <p class="final-icons">🌎✨❣️</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>🌎💞 Faris &amp; Sama</footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="عرض الصورة">
+    <img id="lightboxImg" alt="">
+    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="إغلاق">×</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
